@@ -2,8 +2,8 @@ name: Build
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ feature/standalone-app ]
+  release:
+    types: [ published ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -13,7 +13,9 @@ jobs:
   build:
     # Windows runner: the jlink runtime in the -jre distribution is platform specific
     runs-on: windows-latest
-    environment: FeatureDistribution
+    environment: Publishing
+    permissions:
+      contents: write   # attach distributions to the release
     defaults:
       run:
         shell: bash
@@ -36,10 +38,31 @@ jobs:
           repository_manager_repo_0_token_name: Private-Token
           repository_manager_repo_0_token_value: ${{ secrets.CEYONIQ_GITLAB_TOKEN }}
           repository_manager_repo_0_validator: gitlab
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        # release: version from the tag (leading "v" stripped), otherwise from gradle.properties
+        run: |
+          ARGS=""
+          if [ -n "$RELEASE_TAG" ]; then
+            ARGS="-PapplicationVersion=${RELEASE_TAG#v}"
+          fi
+          ./gradlew build packageDistributions --no-daemon $ARGS
+
+      - name: Attach distributions to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: >
-          ./gradlew build packageDistributions --no-daemon
+          gh release upload "${{ github.event.release.tag_name }}" --clobber
+          build/distributions/*-nojre.zip
+          build/distributions/*-jre.zip
+          build/distributions/*-all.jar
+          build/distributions/QueryTester.bat
+          build/distributions/QueryTester.sh
+
+      # manual runs (workflow_dispatch): distributions as workflow artifacts
 
       - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name != 'release'
         with:
           name: QueryTester-nojre
           path: build/distributions/*-nojre.zip
@@ -49,6 +72,7 @@ jobs:
           archive: 'false'
 
       - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name != 'release'
         with:
           name: QueryTester-jre
           path: build/distributions/*-jre.zip
@@ -58,6 +82,7 @@ jobs:
           archive: 'false'
 
       - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name != 'release'
         with:
           name: QueryTester-fatjar
           path: |
@@ -67,3 +92,4 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           overwrite: 'true'
+          archive: 'true'
