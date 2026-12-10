@@ -55,9 +55,7 @@ jobs:
           gh release upload "${{ github.event.release.tag_name }}" --clobber
           build/distributions/*-nojre.zip
           build/distributions/*-jre.zip
-          build/distributions/*-all.jar
-          build/distributions/QueryTester.bat
-          build/distributions/QueryTester.sh
+          build/distributions/*-fat.jar
 
       # manual runs (workflow_dispatch): distributions as workflow artifacts
 
@@ -85,11 +83,8 @@ jobs:
         if: github.event_name != 'release'
         with:
           name: QueryTester-fatjar
-          path: |
-            build/distributions/*-all.jar
-            build/distributions/QueryTester.bat
-            build/distributions/QueryTester.sh
+          path: build/distributions/*-fat.jar
           if-no-files-found: error
           retention-days: 30
           overwrite: 'true'
-          archive: 'true'
+          archive: 'false'

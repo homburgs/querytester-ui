@@ -93,11 +93,11 @@ positions are restored on the next start.
 
 Download the latest release [from GitHub][1] and pick one of:
 
-| Artifact                          | Start                                                 | Needs Java 21 |
-|-----------------------------------|-------------------------------------------------------|---------------|
-| `QueryTester-<version>-jre.zip`   | `bin/QueryTester.bat` / `bin/QueryTester`             | no            |
-| `QueryTester-<version>-nojre.zip` | `bin/QueryTester.bat` / `bin/QueryTester`             | yes           |
-| `QueryTester-<version>-all.jar`   | `QueryTester.bat` / `QueryTester.sh` (or `java -jar`) | yes           |
+| Artifact                          | Start                                     | Needs Java 21 |
+|-----------------------------------|-------------------------------------------|---------------|
+| `QueryTester-<version>-jre.zip`   | `bin/QueryTester.bat` / `bin/QueryTester` | no            |
+| `QueryTester-<version>-nojre.zip` | `bin/QueryTester.bat` / `bin/QueryTester` | yes           |
+| `QueryTester-<version>-fat.jar`   | `java -jar QueryTester-<version>-fat.jar` | yes           |
 
 Settings, connections and query history are stored as JSON in `%APPDATA%\QueryTester` (`~/.querytester` elsewhere).
 Connection passwords are encrypted with Windows DPAPI (bound to the Windows user account); on other platforms they are
@@ -140,8 +140,7 @@ Gear icon in the toolbar:
 ./gradlew run                   # launch the app
 ./gradlew installDist           # distribution in build/install/QueryTester (needs Java 21)
 ./gradlew jpackageImage         # self-contained app image incl. jlink runtime in build/jpackage/QueryTester
-./gradlew packageDistributions  # build/distributions: -nojre.zip, -jre.zip, -all.jar
-./gradlew fatJar                # fat jar + start scripts only
+./gradlew packageDistributions  # build/distributions: -nojre.zip, -jre.zip (both with the fat jar), -fat.jar
 ```
 
 Requires JDK 21. The app version (`pluginVersion`) lives in `gradle.properties`.

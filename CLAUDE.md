@@ -17,8 +17,8 @@ platform dependency.
 ./gradlew run                   # launch the app from Gradle
 ./gradlew installDist           # plain distribution (needs installed Java 21) in build/install/QueryTester
 ./gradlew jpackageImage         # self-contained app image incl. jlink runtime in build/jpackage/QueryTester
-./gradlew packageDistributions  # build/distributions: QueryTester-<version>-nojre.zip / -jre.zip / -all.jar
-./gradlew fatJar                # only the fat jar + start scripts from src/fatjar (needs installed Java 21)
+./gradlew packageDistributions  # build/distributions: QueryTester-<version>-nojre.zip / -jre.zip / -fat.jar
+./gradlew fatJar                # only the fat jar -fat.jar; it is also the single jar in lib/ of the ZIPs
 ```
 
 `jpackageImage` = `installDist` + `jlinkRuntime` (minimal runtime, module list `jlinkModules` in `build.gradle`,

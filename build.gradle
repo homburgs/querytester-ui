@@ -1,4 +1,3 @@
-import org.apache.tools.ant.filters.FixCrLfFilter
 
 import java.text.SimpleDateFormat
 
@@ -20,7 +19,7 @@ java {
 
 application {
     mainClass = 'com.hsofttec.querytester.QueryTesterApp'
-    applicationName = 'QueryTester UI'
+    applicationName = 'QueryTester'
 }
 
 processResources {
@@ -87,10 +86,10 @@ tasks.register('jpackageImage', Exec) {
     executable = jdkHome.map { new File(it, 'bin/jpackage').absolutePath }.get()
     args '--type', 'app-image',
             '--name', 'QueryTester',
-            '--app-version', pluginVersion,
+            '--app-version', version.toString(),
             '--vendor', 'Sven Homburg',
             '--input', libDir.get().asFile.absolutePath,
-            '--main-jar', "${project.name}-${version}.jar",
+            '--main-jar', tasks.named('fatJar').get().archiveFileName.get(),
             '--main-class', application.mainClass.get(),
             '--runtime-image', layout.buildDirectory.dir('jlink-runtime').get().asFile.absolutePath,
             '--java-options', '-Xmx1g',
@@ -143,9 +142,9 @@ tasks.register('jreZip', Zip) {
 
 tasks.register('fatJar', Jar) {
     group = 'distribution'
-    description = 'Builds a single executable jar including all runtime dependencies (needs installed Java 21).'
+    description = 'Builds a single executable jar including all runtime dependencies (used as the only jar in lib/ of all distributions).'
     archiveBaseName = 'QueryTester'
-    archiveClassifier = 'all'
+    archiveClassifier = 'fat'
     destinationDirectory = layout.buildDirectory.dir('distributions')
     manifest {
         attributes 'Main-Class': application.mainClass.get(), 'Multi-Release': 'true'
@@ -156,26 +155,22 @@ tasks.register('fatJar', Jar) {
     exclude 'module-info.class', 'META-INF/versions/*/module-info.class', 'META-INF/MANIFEST.MF',
             'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    finalizedBy 'fatJarScripts'
 }
 
-tasks.register('fatJarScripts', Copy) {
-    group = 'distribution'
-    description = 'Copies the start scripts for the fat jar next to it.'
-    inputs.property('version', version)
-    from 'src/fatjar'
-    into layout.buildDirectory.dir('distributions')
-    filter { String line -> line.replace('@VERSION@', version.toString()) }
-    filesMatching('*.bat') { filter(FixCrLfFilter, eol: FixCrLfFilter.CrLf.newInstance('crlf')) }
-    filesMatching('*.sh') {
-        filter(FixCrLfFilter, eol: FixCrLfFilter.CrLf.newInstance('lf'))
-        filePermissions { unix(0755) }
+// all distributions ship only the fat jar in lib/ instead of the single dependency jars
+tasks.named('startScripts') { classpath = files(tasks.named('fatJar')) }
+distributions {
+    main {
+        contents {
+            exclude { it.name.endsWith('.jar') && it.name != tasks.fatJar.archiveFileName.get() }
+            into('lib') { from tasks.named('fatJar') }
+        }
     }
 }
 
 tasks.register('packageDistributions') {
     group = 'distribution'
-    description = 'Builds the distribution ZIPs (with and without Java runtime) and the fat jar.'
+    description = 'Builds the distribution ZIPs (with and without Java runtime) and the plain fat jar.'
     dependsOn 'distZip', 'jreZip', 'fatJar'
 }
 
