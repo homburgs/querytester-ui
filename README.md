@@ -20,7 +20,7 @@
 
 > [!IMPORTANT]
 > **This is an independent, community-driven project. It is neither supported nor maintained by Ceyoniq Technology
-> GmbH.** Please do not contact Ceyoniq support about this plugin — use the [issue list][4] instead.
+> GmbH.** Please do not contact Ceyoniq support about this plugin — use the [issue list][2] instead.
 
 ![screenshot](docs/screenshot_small.png)
 
@@ -36,7 +36,7 @@ support, hit <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, and browse the result as a paged,
 repository operations such as creating, locking and deleting resources straight from the result row.
 
 > Formerly an IntelliJ IDEA plugin. This version is a standalone Swing application (FlatLaf) without any IDE
-> dependency.
+> dependency. The IntelliJ plugin lives on as a sister project: [homburgs/querytester][5].
 
 ## Features
 
@@ -175,3 +175,5 @@ Released under the [MIT license][3].
 [2]: https://github.com/homburgs/querytester-ui/issues
 
 [3]: https://github.com/homburgs/querytester-ui/LICENSE
+
+[5]: https://github.com/homburgs/querytester
