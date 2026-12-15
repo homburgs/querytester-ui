@@ -4,7 +4,6 @@ import java.text.SimpleDateFormat
 plugins {
     id "java"
     id "application"
-    id("org.jetbrains.changelog") version "2.5.0"
 }
 
 group = "com.hsofttec"
@@ -172,14 +171,4 @@ tasks.register('packageDistributions') {
     group = 'distribution'
     description = 'Builds the distribution ZIPs (with and without Java runtime) and the plain fat jar.'
     dependsOn 'distZip', 'jreZip', 'fatJar'
-}
-
-changelog {
-    path = "${project.projectDir}/CHANGELOG.md"
-    header = "[${-> applicationVersion}] - ${new SimpleDateFormat("yyyy-MM-dd").format(new Date())}"
-    headerParserRegex = ~/(\d+\.\d+\.\d+)/
-    itemPrefix = "-"
-    keepUnreleasedSection = true
-    unreleasedTerm = "[Unreleased]"
-    groups = ["Added", "Changed", "Removed", "Fixed", "Security"]
 }
