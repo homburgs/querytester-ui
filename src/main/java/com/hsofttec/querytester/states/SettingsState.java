@@ -48,7 +48,7 @@ public class SettingsState {
         fixedColumns = true;
         maxHistorySize = 25;
         maxResultSize = 100;
-        fontFace = "JetBrains Mono";
+        fontFace = "Courier New";
         fieldSeparator = "|";
         fontSize = 14;
     }
