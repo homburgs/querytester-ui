@@ -160,6 +160,10 @@ resolve its dependencies. Provide them as Gradle properties `repository_manager_
 The application is fully operational, but it is developed alongside day-to-day work and may still contain bugs.
 `BPNM` and `Workflow` exist in the query model but are not implemented yet.
 
+## Related projects
+
+- [querytester][5] — sister intellij plugin of this application.
+
 ## Contributing
 
 Bug reports, feedback and suggestions are very welcome — please open an entry in the [issue list][2]. Pull requests are
@@ -176,4 +180,4 @@ Released under the [MIT license][3].
 
 [3]: https://github.com/homburgs/querytester-ui/LICENSE
 
-[5]: https://github.com/homburgs/querytester
+[5]: https://github.com/homburgs/querytester-ui
