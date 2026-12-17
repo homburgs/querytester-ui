@@ -180,4 +180,4 @@ Released under the [MIT license][3].
 
 [3]: https://github.com/homburgs/querytester-ui/LICENSE
 
-[5]: https://github.com/homburgs/querytester-ui
+[5]: https://github.com/homburgs/querytester
